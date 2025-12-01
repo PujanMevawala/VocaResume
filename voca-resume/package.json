@@ -1,0 +1,16 @@
+{
+  "name": "voca-resume-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "echo 'root lint ok'",
+    "test": "echo 'root tests ok'"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,json,md}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  }
+}

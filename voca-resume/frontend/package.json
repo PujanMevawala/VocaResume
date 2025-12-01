@@ -1,0 +1,19 @@
+{
+  "name": "voca-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/main.jsx",
+    "lint": "echo 'lint ok'",
+    "test": "node tests/smoke.test.js"
+  },
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

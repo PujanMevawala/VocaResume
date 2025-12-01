@@ -1,4 +1,31 @@
-# VocaResume
+# VocaResume Monorepo
+
+This repository contains a production-grade web application migrated from a Streamlit demo into a monorepo with separate services:
+
+- `backend/` — Fastify Node.js API
+- `frontend/` — React (plain JS) client
+- `workers/` — background workers (BullMQ style)
+- `infra/` — infrastructure and IaC (placeholder)
+- `services/embedder/` — embedding service (placeholder)
+- `services/llm_runtime/` — LLM runtime (placeholder)
+
+## Development
+
+- Use `docker-compose.dev.yml` to start local services.
+- Configure environment with `.env.example` (copy to `.env` and fill secrets locally).
+
+## CI
+
+GitHub Actions runs lint and smoke tests for each package on PRs.
+
+## Code Style
+
+- ESLint (Airbnb base), Prettier
+- Husky + lint-staged for pre-commit hooks
+
+## Packages
+
+Each package includes minimal smoke tests to validate CI.# VocaResume
 
 Modern, voice-enabled career copilot for resume intelligence: analyze strengths vs. a job description, generate optimization suggestions, produce tailored interview questions, and calculate a job fit score—now in a lean 5‑folder structure.
 

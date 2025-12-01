@@ -1,6 +1,60 @@
 name: CI
 
 on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ stage/* ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install, lint and test (backend)
+        working-directory: voca-resume/backend
+        run: |
+          npm ci || npm install
+          npm run lint
+          npm test
+
+      - name: Install, lint and test (frontend)
+        working-directory: voca-resume/frontend
+        run: |
+          npm ci || npm install
+          npm run lint
+          npm test
+
+      - name: Install, lint and test (workers)
+        working-directory: voca-resume/workers
+        run: |
+          npm ci || npm install
+          npm run lint
+          npm test
+
+      - name: Install, lint and test (embedder)
+        working-directory: voca-resume/services/embedder
+        run: |
+          npm ci || npm install
+          npm run lint
+          npm test
+
+      - name: Install, lint and test (llm_runtime)
+        working-directory: voca-resume/services/llm_runtime
+        run: |
+          npm ci || npm install
+          npm run lint
+          npm test
+name: CI
+
+on:
   push:
     branches: [main, feat/**]
   pull_request:
